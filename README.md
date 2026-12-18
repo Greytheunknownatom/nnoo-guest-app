@@ -1,16 +1,15 @@
-# Nnọọ guest app (test build)
+# Nnọọ guest app (prototype)
 
-Static prototype of the Nnọọ guest app. No build step, no secrets, no backend.
+Single file HTML app. Deploy: GitHub push, Netlify publishes the folder root (no build step).
 
-- `index.html`: the whole app (CSS and JS inline)
-- `img/`: city, menu and room panorama photos
-- `netlify.toml`: security headers, noindex, 404 handling
-- `robots.txt`: blocks crawlers while this is a test environment
+## Testing mode
+- Any verification code, bank code and card details are accepted. No real money moves.
 
-## Deploy
-Connect this repo in Netlify: build command empty, publish directory `.`.
-Every push to `main` redeploys. To roll back, publish a previous deploy in Netlify.
-
-## Notes
-- Returning-guest memory uses localStorage in this prototype only.
-- Test site is noindex on purpose. Remove the header and robots rule at launch.
+## Tester analytics (opt in, anonymous)
+- Testers see a notice and choose Allow or No thanks. Nothing is sent before they allow, or after they decline.
+- Events: screens, taps (action names only), flow steps, errors (field name and app message), slow load, feedback.
+- Never recorded: names, emails, card details, anything typed.
+- Data goes to the Supabase project `nnoo-tester-analytics` through two functions only (`log_events`, `submit_feedback`). The tables cannot be read or written directly by the browser.
+- Read the data in the Supabase dashboard (tables `tester_sessions`, `tester_events`, `tester_feedback`, view `tester_summary`).
+- Optional PostHog: put the project key in `CFG.ph` in the page source. Empty means off. Inputs are masked, login, profile and payment screens are blocked from recording.
+- Security tests: `node tests/analytics-security.test.mjs`
